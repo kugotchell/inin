@@ -177,8 +177,8 @@
 /* ============================================================
    ★ 設定（ここだけ書き換えます）
    ============================================================ */
-const LIFF_ID = "ここにLIFF_IDを貼り付け";          // 例: 1234567890-AbcdEfgh
-const GAS_URL = "ここにGoogleのウェブアプリURLを貼り付け"; // 例: https://script.google.com/macros/s/xxxx/exec
+const LIFF_ID = "2013113773-qjgIowG3";          // 例: 1234567890-AbcdEfgh
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyNbyeQhxzkw4yYJGZe1miEE6rsSdvDArhHlI55hjHgUvFaFEq7HNkm_qaO3k6thmfAoQ/exec"; // 例: https://script.google.com/macros/s/xxxx/exec
 
 /* 委任状の内容 */
 const DOC = {
@@ -385,16 +385,20 @@ const DOC = {
   }
 
   const sendError = document.getElementById("sendError");
+  function showSendError(msg) {
+    sendError.textContent = msg;
+    sendError.classList.remove("hidden");
+    sendError.scrollIntoView({ block: "center" });
+    setTimeout(() => alert(msg), 50);
+  }
   document.getElementById("btnSend").addEventListener("click", async () => {
     sendError.classList.add("hidden");
     if (!configured || isTest) {
-      sendError.textContent = "【確認用の表示です】本番では、ここでLINEグループに投稿されます。";
-      sendError.classList.remove("hidden");
+      showSendError("【確認用の表示です】本番では、ここでLINEグループに投稿されます。");
       return;
     }
     if (!liffReady || !inChat) {
-      sendError.textContent = "グループに投稿できない開き方になっています。太鼓保存会のLINEグループのリンクから開き直してください。";
-      sendError.classList.remove("hidden");
+      showSendError("グループに投稿できない開き方になっています。太鼓保存会のLINEグループのリンクから開き直してください。");
       return;
     }
     show("screenSending");
@@ -416,8 +420,7 @@ const DOC = {
       show("screenDone");
     } catch (e) {
       show("screenConfirm");
-      sendError.textContent = "投稿できませんでした。お手数ですが、LINEグループのリンクから開き直して、もう一度お試しください。（" + (e && e.message ? e.message : e) + "）";
-      sendError.classList.remove("hidden");
+      showSendError("投稿できませんでした。お手数ですが、LINEグループのリンクから開き直して、もう一度お試しください。（" + (e && e.message ? e.message : e) + "）");
     }
   });
 
